@@ -1,2 +1,2 @@
-# Sarthak-portfolio
+# Charan-portfolio
 My AIML Portfolio website 
