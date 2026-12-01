@@ -1,102 +1,995 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sarthak Khatane | Portfolio</title>
+<meta name="description" content="Charan Polaku - AI/ML Engineer Portfolio. Explore projects in Machine Learning, Deep Learning, Computer Vision and Generative AI.">
+<meta name="theme-color" content="#080b16">
+
+<title>Charan Polaku | AI/ML Engineer Portfolio</title>
+
 <style>
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;background:#080b16;color:#f5f5ff;font-family:Arial,sans-serif;line-height:1.7}
-header{padding:18px 7%;background:#111629;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:23px;font-weight:bold;color:#a78bfa}
-nav a{color:#eee;text-decoration:none;margin:5px 8px;font-size:14px}
-.hero{padding:100px 8%;background:radial-gradient(ellipse at top right,#30205c,transparent 55%),#080b16}
-.tag{color:#67e8f9;letter-spacing:3px;font-size:12px}
-h1{font-size:clamp(40px,8vw,70px);line-height:1.15;margin:20px 0}
-.gradient{background:linear-gradient(90deg,#a78bfa,#67e8f9);-webkit-background-clip:text;color:transparent}
-p{color:#b9bfd4}
-.button{display:inline-block;margin:12px 8px 0 0;padding:11px 20px;background:#8b5cf6;border-radius:8px;color:white;text-decoration:none}
-section{padding:65px 8%}
-h2{font-size:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:#111629;border:1px solid #282e49;border-radius:14px;padding:22px}
-.card h3{color:#c4b5fd}
-.skills{display:flex;gap:10px;flex-wrap:wrap}
-.skill{padding:8px 14px;border:1px solid #504078;border-radius:25px;color:#ddd6fe}
-.contact{background:#17152b;border-radius:14px;padding:22px;overflow-wrap:anywhere}
-a{color:#67e8f9}
-footer{text-align:center;padding:25px;border-top:1px solid #252a42;color:#8991aa}
-@media(max-width:600px){.hero{padding:65px 7%}section{padding:45px 7%}}
+:root {
+    --bg: #080b16;
+    --surface: #111629;
+    --surface2: #171d33;
+    --border: #282e49;
+    --purple: #a78bfa;
+    --cyan: #67e8f9;
+    --text: #f5f5ff;
+    --muted: #aeb7ce;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--purple);
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 16px 7%;
+    background: rgba(17,22,41,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--purple);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: #e5e7eb;
+    font-size: 14px;
+    transition: color .2s;
+}
+
+nav a:hover {
+    color: var(--cyan);
+}
+
+.hero {
+    min-height: 570px;
+    padding: 110px 9%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at 85% 10%, #39245e 0%, transparent 45%),
+        radial-gradient(ellipse at 5% 90%, #102c42 0%, transparent 40%),
+        var(--bg);
+}
+
+.tag {
+    color: var(--cyan);
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(43px, 8vw, 76px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.gradient {
+    background: linear-gradient(90deg, var(--purple), var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 690px;
+    font-size: 18px;
+    color: var(--muted);
+}
+
+.hero-meta {
+    margin-top: 10px;
+    color: #c4b5fd;
+    font-size: 14px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.button {
+    display: inline-block;
+    padding: 11px 21px;
+    background: linear-gradient(90deg, #7c3aed, #6366f1);
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    transition: transform .2s, opacity .2s;
+}
+
+.button:hover {
+    color: white;
+    transform: translateY(-3px);
+    opacity: .9;
+}
+
+.button-outline {
+    background: transparent;
+    border: 1px solid var(--purple);
+}
+
+section {
+    padding: 75px 9%;
+    scroll-margin-top: 75px;
+}
+
+.section-label {
+    color: var(--cyan);
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+h2 {
+    font-size: 30px;
+    margin: 8px 0 25px;
+}
+
+h3 {
+    color: #c4b5fd;
+    margin-top: 0;
+}
+
+p {
+    color: var(--muted);
+}
+
+.section-intro {
+    max-width: 750px;
+    margin-bottom: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: transform .25s, border-color .25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+}
+
+.card p {
+    font-size: 14px;
+}
+
+.card-icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.skills-category {
+    margin-bottom: 25px;
+}
+
+.skills-category h3 {
+    font-size: 17px;
+    margin-bottom: 13px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill {
+    padding: 7px 14px;
+    background: #17152b;
+    border: 1px solid #504078;
+    border-radius: 25px;
+    color: #ddd6fe;
+    font-size: 13px;
+}
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 26px;
+    margin-bottom: 23px;
+    transition: border-color .25s;
+}
+
+.project-card:hover {
+    border-color: var(--purple);
+}
+
+.project-number {
+    color: var(--cyan);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.project-card h3 {
+    font-size: 23px;
+    margin: 8px 0;
+}
+
+.project-subtitle {
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.project-card ul {
+    color: var(--muted);
+    padding-left: 21px;
+    font-size: 14px;
+}
+
+.project-card li {
+    margin-bottom: 7px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 17px 0;
+}
+
+.project-tags span {
+    padding: 5px 11px;
+    background: #20213d;
+    border-radius: 5px;
+    color: #c4b5fd;
+    font-size: 12px;
+}
+
+.project-details {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 15px;
+}
+
+.project-details summary {
+    color: var(--cyan);
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.project-details summary:hover {
+    color: var(--purple);
+}
+
+.detail-content {
+    padding-top: 12px;
+}
+
+.detail-content h4 {
+    color: #c4b5fd;
+    margin-bottom: 5px;
+}
+
+.detail-content p {
+    font-size: 14px;
+}
+
+.outcome {
+    background: #171d33;
+    border-left: 3px solid var(--cyan);
+    padding: 12px 16px;
+    border-radius: 5px;
+    margin-top: 14px;
+}
+
+.education-card {
+    max-width: 650px;
+}
+
+.contact {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    overflow-wrap: anywhere;
+}
+
+.contact p {
+    margin: 14px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 38px 15px;
+    border-top: 1px solid var(--border);
+    background: #0b0f1d;
+}
+
+.footer-title {
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+.footer-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer-copy {
+    color: #737d98;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+@media(max-width: 650px) {
+    header {
+        padding: 15px 6%;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 75px 7%;
+        min-height: 480px;
+    }
+
+    section {
+        padding: 55px 7%;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
 </style>
 </head>
+
 <body>
+
+<!-- NAVIGATION -->
 <header>
-<div class="logo">SK.</div>
-<nav>
-<a href="#about">About</a>
-<a href="#education">Education</a>
-<a href="#skills">Skills</a>
-<a href="#projects">Projects</a>
-<a href="#contact">Contact</a>
-</nav>
+    <div class="logo">CP.</div>
+
+    <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
 </header>
 
+<!-- HERO -->
 <div class="hero">
-<div class="tag">STUDENT PORTFOLIO · 2026</div>
-<h1>Hi, I'm<br><span class="gradient">Sarthak Khatane.</span></h1>
-<p>Diploma Student in Artificial Intelligence and Machine Learning at Sanjivani University.</p>
-<a class="button" href="#about">Explore My Portfolio ↓</a>
-<a class="button" href="#contact">Contact Me</a>
+
+    <div class="tag">AI / MACHINE LEARNING ENGINEER · 2026</div>
+
+    <h1>
+        Hi, I'm<br>
+        <span class="gradient">Charan Polaku.</span>
+    </h1>
+
+    <p class="hero-description">
+        AI/ML Engineer passionate about building intelligent systems
+        through Machine Learning, Deep Learning, Computer Vision,
+        and Generative AI. Focused on transforming concepts into
+        practical, scalable AI solutions.
+    </p>
+
+    <div class="hero-meta">
+        Machine Learning | Computer Vision | Deep Learning | Generative AI
+    </div>
+
+    <div class="buttons">
+        <a class="button" href="#projects">Explore My Projects ↓</a>
+
+        <a class="button button-outline"
+           href="https://www.linkedin.com/in/polaku-charan/"
+           target="_blank" rel="noopener noreferrer">
+            LinkedIn Profile ↗
+        </a>
+
+        <a class="button button-outline" href="#contact">
+            Get In Touch
+        </a>
+    </div>
+
 </div>
 
+<!-- ABOUT -->
 <section id="about">
-<h2>👋 About Me</h2>
-<p>I am a motivated student pursuing a Diploma in Artificial Intelligence and Machine Learning at Sanjivani University, Kopargaon. I enjoy exploring technology, learning new things, teamwork, and improving my problem-solving skills. My goal is to build strong technical foundations and gain practical experience.</p>
+
+    <div class="section-label">INTRODUCTION</div>
+    <h2>About Me</h2>
+
+    <p class="section-intro">
+        I am a B.Tech graduate in Artificial Intelligence and
+        Machine Learning from DNR College of Engineering and
+        Technology, with a strong interest in developing practical
+        AI-driven solutions.
+
+        My technical interests include machine learning,
+        deep learning, computer vision, model optimization,
+        and Large Language Model applications.
+
+        I enjoy working across the AI development lifecycle,
+        from data preparation and model development to
+        evaluation, optimization, and deployment.
+
+        I continuously explore emerging technologies and
+        focus on solving real-world problems through
+        intelligent engineering.
+    </p>
+
 </section>
 
+<!-- EDUCATION -->
 <section id="education">
-<h2>🎓 Education</h2>
-<div class="grid">
-<div class="card"><h3>Diploma in AIML</h3><p>Sanjivani University, Kopargaon</p><p>Currently pursuing</p></div>
-<div class="card"><h3>Class 10 — CBSE</h3><p>Completed secondary education</p><h2 class="gradient">93.4%</h2></div>
-</div>
+
+    <div class="section-label">ACADEMIC BACKGROUND</div>
+    <h2>Education</h2>
+
+    <div class="card education-card">
+        <div class="card-icon">🎓</div>
+
+        <h3>B.Tech – Artificial Intelligence and Machine Learning</h3>
+
+        <p>DNR College of Engineering and Technology</p>
+        <p>Bhimavaram, Andhra Pradesh</p>
+
+        <p>
+            <strong class="gradient">Graduated: 2026</strong>
+        </p>
+
+        <p>
+            Academic foundation in Artificial Intelligence,
+            Machine Learning, programming, data analysis,
+            and intelligent computing systems.
+        </p>
+    </div>
+
 </section>
 
+<!-- SKILLS -->
 <section id="skills">
-<h2>💡 My Skills</h2>
-<div class="skills">
-<span class="skill">Leadership</span>
-<span class="skill">Teamwork</span>
-<span class="skill">Communication</span>
-<span class="skill">Problem-solving</span>
-<span class="skill">Willingness to learn</span>
-</div>
+
+    <div class="section-label">TECHNICAL EXPERTISE</div>
+    <h2>Technical Skills</h2>
+
+    <p class="section-intro">
+        Technologies and tools I work with across
+        machine learning, deep learning, computer vision,
+        and AI application development.
+    </p>
+
+    <div class="skills-category">
+        <h3>Programming Languages</h3>
+        <div class="skills">
+            <span class="skill">Python</span>
+            <span class="skill">Java</span>
+            <span class="skill">SQL</span>
+        </div>
+    </div>
+
+    <div class="skills-category">
+        <h3>Machine Learning & Data Science</h3>
+        <div class="skills">
+            <span class="skill">Scikit-learn</span>
+            <span class="skill">Random Forest</span>
+            <span class="skill">XGBoost</span>
+            <span class="skill">SVM</span>
+            <span class="skill">Pandas</span>
+            <span class="skill">NumPy</span>
+            <span class="skill">EDA</span>
+            <span class="skill">Matplotlib</span>
+        </div>
+    </div>
+
+    <div class="skills-category">
+        <h3>Deep Learning & Computer Vision</h3>
+        <div class="skills">
+            <span class="skill">PyTorch</span>
+            <span class="skill">TensorFlow</span>
+            <span class="skill">CNN</span>
+            <span class="skill">YOLO</span>
+            <span class="skill">OpenCV</span>
+            <span class="skill">Object Detection</span>
+            <span class="skill">Image Classification</span>
+        </div>
+    </div>
+
+    <div class="skills-category">
+        <h3>Model Optimization & Deployment</h3>
+        <div class="skills">
+            <span class="skill">ONNX</span>
+            <span class="skill">TensorRT</span>
+            <span class="skill">CUDA</span>
+            <span class="skill">FastAPI</span>
+            <span class="skill">Streamlit</span>
+            <span class="skill">REST APIs</span>
+            <span class="skill">Docker</span>
+        </div>
+    </div>
+
+    <div class="skills-category">
+        <h3>Generative AI & LLM Applications</h3>
+        <div class="skills">
+            <span class="skill">LLMs</span>
+            <span class="skill">RAG</span>
+            <span class="skill">LangChain</span>
+            <span class="skill">LangGraph</span>
+            <span class="skill">FAISS</span>
+            <span class="skill">Vector Databases</span>
+            <span class="skill">Embeddings</span>
+        </div>
+    </div>
+
+    <div class="skills-category">
+        <h3>Tools & Platforms</h3>
+        <div class="skills">
+            <span class="skill">Git</span>
+            <span class="skill">GitHub</span>
+            <span class="skill">VS Code</span>
+            <span class="skill">Google Colab</span>
+            <span class="skill">Kaggle</span>
+            <span class="skill">MySQL</span>
+        </div>
+    </div>
+
 </section>
 
-<section>
-<h2>🚀 My Interests</h2>
-<div class="grid">
-<div class="card"><h3>🤖 Artificial Intelligence</h3><p>Exploring intelligent systems and how they solve problems.</p></div>
-<div class="card"><h3>🧠 Machine Learning</h3><p>Learning how computers identify patterns in data.</p></div>
-<div class="card"><h3>💻 Technology</h3><p>Discovering digital tools and new technologies.</p></div>
-<div class="card"><h3>🏏 Cricket</h3><p>An activity I enjoy in my free time.</p></div>
-</div>
-</section>
-
+<!-- PROJECTS -->
 <section id="projects">
-<h2>🛠️ Projects</h2>
-<div class="card"><h3>My Learning Journey</h3><p>I am building my technical knowledge. This section will be updated when I complete real projects and practical assignments.</p></div>
+
+    <div class="section-label">SELECTED WORK</div>
+    <h2>Featured Projects</h2>
+
+    <p class="section-intro">
+        A collection of practical projects demonstrating
+        my experience in machine learning, deep learning,
+        computer vision, model optimization, and
+        Generative AI application development.
+    </p>
+
+    <!-- PROJECT 1 -->
+    <div class="project-card">
+
+        <div class="project-number">PROJECT 01 · MACHINE LEARNING & DEEP LEARNING</div>
+
+        <h3>EuroSAT – Land Use and Land Cover Classification</h3>
+
+        <div class="project-subtitle">
+            Classical Machine Learning vs Custom CNN
+        </div>
+
+        <p>
+            Developed a satellite image classification workflow
+            using the EuroSAT dataset to explore land use and
+            land cover recognition through classical machine
+            learning and a custom Convolutional Neural Network.
+        </p>
+
+        <h4>Implementation</h4>
+
+        <ul>
+            <li>Prepared and organized satellite image data for classification.</li>
+            <li>Developed a classical machine learning classification pipeline.</li>
+            <li>Designed and trained a custom CNN architecture for image classification.</li>
+            <li>Applied preprocessing and dataset splitting for model development.</li>
+            <li>Evaluated and compared classification approaches using model performance metrics.</li>
+        </ul>
+
+        <h4>Technical Architecture</h4>
+
+        <p>
+            EuroSAT Images → Data Preprocessing → Feature Representation →
+            Classical ML Models → Custom CNN → Model Evaluation →
+            Performance Comparison
+        </p>
+
+        <div class="project-tags">
+            <span>Python</span>
+            <span>PyTorch</span>
+            <span>Scikit-learn</span>
+            <span>CNN</span>
+            <span>EuroSAT</span>
+            <span>NumPy</span>
+            <span>Pandas</span>
+        </div>
+
+        <div class="outcome">
+            <strong>Project Outcome</strong>
+            <p>
+                Built an image classification workflow that enables
+                comparison between traditional machine learning
+                methods and a custom deep learning architecture
+                for satellite imagery. Gained practical experience
+                in image preprocessing, model development,
+                training, validation, and performance evaluation.
+            </p>
+        </div>
+
+        <details class="project-details">
+            <summary>View Technical Details</summary>
+
+            <div class="detail-content">
+
+                <h4>Problem Statement</h4>
+                <p>
+                    Automatically identifying land use categories
+                    from satellite imagery is an important computer
+                    vision application. The project explores
+                    classification using both traditional ML
+                    and deep learning approaches.
+                </p>
+
+                <h4>Learning Outcomes</h4>
+                <p>
+                    Understanding image classification pipelines,
+                    feature representation, CNN architecture,
+                    training workflows, validation, and
+                    comparative model evaluation.
+                </p>
+
+                <h4>Results</h4>
+                <p>
+                    Quantitative accuracy and class-wise evaluation
+                    metrics can be added here after inserting the
+                    final validated experimental results.
+                </p>
+
+            </div>
+        </details>
+
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card">
+
+        <div class="project-links">
+            <a
+                href="https://github.com/polakucharan-creator/GLAD-MAV-Detection"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+              View GitHub Repository ↗
+            </a>
+        </div>
+        <div class="project-number">PROJECT 02 · ADVANCED COMPUTER VISION</div>
+
+        <h3>GLAD – Global-Local MAV Detection Pipeline</h3>
+
+        <div class="project-subtitle">
+            Multi-Stage Object Detection & Inference Optimization
+        </div>
+
+        <p>
+            Worked on a Global-Local detection pipeline for
+            Micro Aerial Vehicle (MAV) detection in video data.
+            The system uses complementary global and local
+            detection stages to identify small aerial objects
+            in challenging visual environments.
+        </p>
+
+        <h4>Architecture & Workflow</h4>
+
+        <ul>
+            <li><strong>Video Input:</strong> Processes aerial surveillance video frame by frame.</li>
+            <li><strong>Global Detection:</strong> Uses a global detection stage to identify potential MAV objects in the full-frame context.</li>
+            <li><strong>Local Detection:</strong> Applies local detection processing to examine relevant image regions in greater detail.</li>
+            <li><strong>Detection Processing:</strong> Combines the detection stages according to the GLAD pipeline workflow.</li>
+            <li><strong>Output:</strong> Generates annotated videos and evaluation outputs.</li>
+        </ul>
+
+        <h4>Model Optimization & Deployment</h4>
+
+        <ul>
+            <li>Worked with YOLO-based detection models.</li>
+            <li>Converted PyTorch model weights into ONNX format.</li>
+            <li>Worked with TensorRT FP16 engine files for accelerated inference.</li>
+            <li>Used GPU-based inference with NVIDIA CUDA and Tesla T4 environments.</li>
+            <li>Implemented video-level parallel processing while preserving sequential frame processing within each video.</li>
+            <li>Evaluated video inference results across annotated MAV datasets.</li>
+        </ul>
+
+        <div class="project-tags">
+            <span>Python</span>
+            <span>YOLO</span>
+            <span>PyTorch</span>
+            <span>OpenCV</span>
+            <span>ONNX</span>
+            <span>TensorRT</span>
+            <span>CUDA</span>
+            <span>Computer Vision</span>
+        </div>
+
+        <div class="outcome">
+            <strong>Project Outcome</strong>
+            <p>
+                Developed practical experience with a multi-stage
+                computer vision detection pipeline, model conversion,
+                GPU-accelerated inference, and large-scale video
+                evaluation. Explored inference optimization using
+                ONNX and TensorRT and worked with annotated video
+                datasets to assess detection performance.
+            </p>
+        </div>
+
+        <details class="project-details">
+            <summary>View Technical Details & Architecture</summary>
+
+            <div class="detail-content">
+
+                <h4>High-Level Pipeline</h4>
+                <p>
+                    Video Input → Frame Extraction → Global Detection →
+                    Local Detection → Detection Processing →
+                    Annotated Video → Evaluation
+                </p>
+
+                <h4>Optimization Workflow</h4>
+                <p>
+                    PyTorch Model → ONNX Export → TensorRT FP16 Engine →
+                    GPU Inference → Video-Level Evaluation
+                </p>
+
+                <h4>Engineering Challenges</h4>
+                <p>
+                    Worked with model compatibility, GPU inference
+                    environments, TensorRT engine loading,
+                    video processing, dataset organization,
+                    and parallel video evaluation.
+                </p>
+
+                <h4>Evaluation</h4>
+                <p>
+                    Detection precision, recall, and inference
+                    performance are important evaluation dimensions.
+                    Actual measured results can be added from the
+                    final evaluation report.
+                </p>
+
+            </div>
+        </details>
+
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project-card">
+
+        <div class="project-number">PROJECT 03 · GENERATIVE AI</div>
+
+        <h3>AI-Powered Document Assistant</h3>
+
+        <div class="project-subtitle">
+            Retrieval-Augmented Generation (RAG)
+        </div>
+
+        <p>
+            Developed a document question-answering application
+            based on Retrieval-Augmented Generation. The system
+            is designed to retrieve relevant information from
+            uploaded documents and use an LLM to generate
+            context-aware responses.
+        </p>
+
+        <h4>System Architecture</h4>
+
+        <ul>
+            <li><strong>Document Ingestion:</strong> Accepts documents and extracts their text content.</li>
+            <li><strong>Text Chunking:</strong> Splits extracted text into smaller manageable segments.</li>
+            <li><strong>Embeddings:</strong> Converts text chunks into numerical vector representations.</li>
+            <li><strong>Vector Database:</strong> Stores embeddings for efficient semantic retrieval.</li>
+            <li><strong>Retrieval:</strong> Searches for relevant document chunks based on the user's question.</li>
+            <li><strong>Generation:</strong> Passes retrieved context to an LLM to produce a relevant response.</li>
+        </ul>
+
+        <h4>Technical Workflow</h4>
+
+        <p>
+            Document Upload → Text Extraction → Chunking →
+            Embedding Generation → Vector Database →
+            Semantic Retrieval → LLM → Context-Aware Answer
+        </p>
+
+        <div class="project-tags">
+            <span>Python</span>
+            <span>LangChain</span>
+            <span>RAG</span>
+            <span>LLMs</span>
+            <span>FAISS</span>
+            <span>Embeddings</span>
+            <span>Vector Search</span>
+        </div>
+
+        <div class="outcome">
+            <strong>Project Outcome</strong>
+            <p>
+                Implemented a document-oriented question-answering
+                workflow that connects semantic search with
+                LLM-based generation. Explored document processing,
+                embeddings, vector similarity search, retrieval
+                pipelines, and context-grounded AI responses.
+            </p>
+        </div>
+
+        <details class="project-details">
+            <summary>View Technical Details</summary>
+
+            <div class="detail-content">
+
+                <h4>Problem Statement</h4>
+                <p>
+                    Finding relevant information in lengthy documents
+                    can be time-consuming. A RAG architecture allows
+                    users to ask natural-language questions and
+                    retrieve information from document content.
+                </p>
+
+                <h4>Key Concepts</h4>
+                <p>
+                    Semantic search, text embeddings, vector similarity,
+                    retrieval pipelines, prompt construction,
+                    and LLM-based response generation.
+                </p>
+
+                <h4>Evaluation</h4>
+                <p>
+                    Retrieval relevance, response accuracy,
+                    contextual grounding, and response latency
+                    are useful dimensions for evaluating the system.
+                </p>
+
+            </div>
+        </details>
+
+    </div>
+
 </section>
 
+<!-- EXPERIENCE -->
+<section id="experience">
+
+    <div class="section-label">PROFESSIONAL EXPERIENCE</div>
+    <h2>Experience</h2>
+
+    <div class="card">
+        <h3>Software Engineering Intern</h3>
+        <p><strong>Zebu Intelligent Systems</strong></p>
+        <p>
+            Worked in a software-focused internship environment
+            involving AI and drone-related technology.
+            Interested in applying software engineering and
+            computer vision concepts to practical intelligent systems.
+        </p>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
 <section id="contact">
-<h2>📩 Let's Connect</h2>
-<div class="contact">
-<p>Email: <a href="mailto:sarthakkhatane091@gmail.com">sarthakkhatane091@gmail.com</a></p>
-<p>LinkedIn: <a href="https://www.linkedin.com/in/sarthak-khatane-23458a422/" target="_blank">Visit My Profile</a></p>
-</div>
+
+    <div class="section-label">LET'S CONNECT</div>
+    <h2>Get In Touch</h2>
+
+    <p class="section-intro">
+        Interested in AI/ML engineering opportunities,
+        computer vision projects, and innovative AI applications.
+        Feel free to connect with me.
+    </p>
+
+    <div class="contact">
+
+        <p>
+            <strong>Email:</strong>
+            <a href="mailto:polakucharan@gmail.com">
+                polakucharan@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <strong>LinkedIn:</strong>
+            <a href="https://www.linkedin.com/in/charan-polaku/"
+               target="_blank" rel="noopener noreferrer">
+                Connect with me on LinkedIn ↗
+            </a>
+        </p>
+
+        <p>
+            <strong>GitHub:</strong>
+            <a href="https://github.com/polakucharan-creator"
+            target="_blank" rel="noopener noreferrer">
+            Visit My GitHub Profile ↗
+            </a>
+        </p>
+
+    </div>
+
 </section>
 
-<footer>Designed for Sarthak Khatane · Learning Today, Building Tomorrow</footer>
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-title">
+        Learning Today. Engineering Tomorrow.
+    </div>
+
+    <p class="footer-subtitle">
+        Building intelligent solutions through AI,
+        Machine Learning and Computer Vision.
+    </p>
+
+    <div class="footer-copy">
+        © 2026 Charan Polaku. All Rights Reserved.
+    </div>
+
+</footer>
+
 </body>
-  </html>
-  
+</html>
